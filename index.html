@@ -305,7 +305,7 @@ html.aimant .titre{animation:none}
    CONTENU — à modifier ici seulement
    ===================================================================== */
 const APP={
-  version:'1.3',                                  // +0.1 à chaque publication
+  version:'1.4',                                  // +0.1 à chaque publication
   lien:'https://ludo1104-rp.github.io/ma-classe/'   // adresse publiée (QR code)
 };
 const SUIVI='https://ludo1104-rp.github.io/suivi-eleves/';
@@ -494,6 +494,15 @@ function aimanter(){
 
 afficher();
 aimanter();
+
+/* Raccourci d'écran d'accueil : l'iPad garde la page en mémoire. Après 5 min
+   d'absence, on recharge pour montrer la dernière version (si en ligne). */
+let absent=0;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){absent=Date.now();return;}
+  if(absent&&Date.now()-absent>300000&&navigator.onLine)location.reload();
+  absent=0;
+});
 })();
 </script>
 </body>
