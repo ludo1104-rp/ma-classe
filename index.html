@@ -305,13 +305,15 @@ html.aimant .titre{animation:none}
    CONTENU — à modifier ici seulement
    ===================================================================== */
 const APP={
-  version:'1.4',                                  // +0.1 à chaque publication
+  version:'1.5',                                  // +0.1 à chaque publication
   lien:'https://ludo1104-rp.github.io/ma-classe/'   // adresse publiée (QR code)
 };
 const SUIVI='https://ludo1104-rp.github.io/suivi-eleves/';
 /* Une carte par appli. Plusieurs liens = plusieurs boutons. Couleurs : blue, lav, peach, mint, yellow, rose, teal.
-   Dessins disponibles : noel, halloween, minecraft, dictee, foire. */
+   Dessins disponibles : ateliers, noel, halloween, minecraft, dictee, foire. */
 const APPLIS=[
+  {id:'ateliers',nom:'Les ateliers de Noël',desc:'Lis, écoute, conjugue et écris : des activités de français pour finir l’année.',tags:['Lecture','Écriture','Orthographe'],c:'mint',art:'ateliers',
+   liens:[['Ouvrir','https://ludo1104-rp.github.io/ateliers-noel/']]},
   {id:'noel',nom:'Noël',desc:'Invente une histoire de Noël, puis repère-toi sur le quadrillage.',tags:['Écriture','Repérage'],c:'rose',art:'noel',
    liens:[['L’histoire','https://ludo1104-rp.github.io/histoire-noel/'],['Le quadrillage','https://ludo1104-rp.github.io/quadrillage-noel/']]},
   {id:'halloween',nom:'Halloween',desc:'Invente une histoire, puis repère-toi sur le plateau.',tags:['Écriture','Repérage'],c:'lav',art:'halloween',
@@ -326,6 +328,7 @@ const APPLIS=[
 
 /* Dessins des cartes (repris de la vitrine applis.rprof1.com) */
 const ARTS={
+  ateliers:'<g><circle class="anim bulle" cx="70" cy="44" r="6" fill="#FFFFFF"/><circle class="anim bulle" cx="250" cy="30" r="8" fill="#FFFFFF"/><circle class="anim bulle" cx="268" cy="70" r="5" fill="#FFFFFF"/></g><path d="M160 64c-22-12-50-14-74-8v70c24-6 52-4 74 8z" fill="#FFFFFF"/><path d="M160 64c22-12 50-14 74-8v70c-24-6-52-4-74 8z" fill="#E1F5EE"/><path d="M160 64v70" stroke="#1D9E75" stroke-width="4"/><rect x="100" y="76" width="44" height="6" rx="3" fill="#5DCAA5"/><rect x="100" y="92" width="36" height="6" rx="3" fill="#E0E5EC"/><rect x="100" y="108" width="40" height="6" rx="3" fill="#E0E5EC"/><rect x="176" y="76" width="44" height="6" rx="3" fill="#E0E5EC"/><rect x="176" y="92" width="30" height="6" rx="3" fill="#EF9F27"/><rect x="176" y="108" width="40" height="6" rx="3" fill="#E0E5EC"/><g class="anim pose"><path d="M160 14l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#FAC775"/></g>',
   noel:'<g><circle class="anim bulle" cx="70" cy="40" r="6" fill="#FFFFFF"/><circle class="anim bulle" cx="98" cy="22" r="9" fill="#FFFFFF"/><circle class="anim bulle" cx="250" cy="36" r="7" fill="#FFFFFF"/></g><path d="M160 22l-46 52h26l-38 44h116l-38-44h26z" fill="#1D9E75"/><path d="M160 22l-30 34h60z" fill="#5DCAA5"/><rect x="150" y="118" width="20" height="18" rx="3" fill="#BA7517"/><g class="anim pose"><path d="M160 6l4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z" fill="#FAC775"/></g><circle cx="146" cy="84" r="5" fill="#EF9F27"/><circle cx="176" cy="102" r="5" fill="#EF9F27"/><circle cx="150" cy="106" r="4" fill="#FFFFFF"/><rect x="206" y="104" width="34" height="32" rx="5" fill="#EF9F27"/><path d="M223 104v32M206 118h34" stroke="#FFFFFF" stroke-width="4"/>',
   halloween:'<g><circle class="anim bulle" cx="136" cy="40" r="7" fill="#9FE1CB"/><circle class="anim bulle" cx="160" cy="26" r="10" fill="#9FE1CB"/><circle class="anim bulle" cx="182" cy="44" r="6" fill="#9FE1CB"/></g><ellipse cx="160" cy="70" rx="66" ry="12" fill="#3C3489"/><path d="M98 72c0 44 26 70 62 70s62-26 62-70z" fill="#534AB7"/><ellipse cx="160" cy="70" rx="56" ry="8" fill="#5DCAA5"/><g class="anim remue"><path d="M196 54l26-40" stroke="#BA7517" stroke-width="7" stroke-linecap="round"/></g><g><ellipse cx="262" cy="124" rx="26" ry="22" fill="#EF9F27"/><path d="M262 104v-10" stroke="#639922" stroke-width="5" stroke-linecap="round"/><path d="M250 120l5-5 5 5M266 120l5-5 5 5M250 132q12 8 24 0" stroke="#1F2933" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>',
   minecraft:'<circle class="anim onde" cx="62" cy="64" r="30" fill="none" stroke="#EF9F27" stroke-width="4"/><circle cx="62" cy="64" r="30" fill="#FAC775"/><text x="62" y="73" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-weight="600" font-size="26" fill="#1F2933">10</text><use href="#cube" x="104" y="74" width="52" height="60" style="--t:#CDD5DF;--l:#AAB4C0;--r:#8C97A5"/><use href="#cube" x="160" y="74" width="52" height="60" style="--t:#97C459;--l:#BA7517;--r:#8F5A14"/><use href="#cube" x="216" y="74" width="52" height="60" style="--t:#FAC775;--l:#EF9F27;--r:#BA7517"/><g class="pose"><use href="#cube" x="160" y="44" width="52" height="60" style="--t:#9FE1CB;--l:#5DCAA5;--r:#1D9E75"/></g>',
